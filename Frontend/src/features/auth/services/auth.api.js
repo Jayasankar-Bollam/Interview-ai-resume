@@ -3,6 +3,9 @@ import axios from "axios";
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
     withCredentials: true,
+    headers: {
+        "Content-Type": "application/json",
+    },
 });
 
 export async function register({ username, email, password }) {
@@ -15,7 +18,10 @@ export async function register({ username, email, password }) {
 
         return response.data;
     } catch (err) {
-        console.error("Registration error:", err.response?.data || err.message);
+        console.error(
+            "Registration error:",
+            err.response?.data || err.message
+        );
         throw err;
     }
 }
@@ -29,7 +35,10 @@ export async function login({ email, password }) {
 
         return response.data;
     } catch (err) {
-        console.error("Login error:", err.response?.data || err.message);
+        console.error(
+            "Login error:",
+            err.response?.data || err.message
+        );
         throw err;
     }
 }
@@ -39,7 +48,10 @@ export async function logout() {
         const response = await api.get("/api/auth/logout");
         return response.data;
     } catch (err) {
-        console.error("Logout error:", err.response?.data || err.message);
+        console.error(
+            "Logout error:",
+            err.response?.data || err.message
+        );
         throw err;
     }
 }
@@ -49,8 +61,12 @@ export async function getMe() {
         const response = await api.get("/api/auth/get-me");
         return response.data;
     } catch (err) {
-        console.error("Get user error:", err.response?.data || err.message);
+        console.error(
+            "Get user error:",
+            err.response?.data || err.message
+        );
         throw err;
     }
 }
 
+export default api;
