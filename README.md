@@ -22,6 +22,7 @@ The main idea behind this project was to build something practical that job seek
 - **Match Score:** Get an estimated compatibility score based on your resume and the job requirements.
 - **Skill Gap Analysis:** Identify skills and qualifications that are missing or need improvement.
 - **Personalized Interview Questions:** Generate interview questions based on your resume and the target job.
+
 - **AI-Powered Feedback:** Get suggestions to improve your resume and interview preparation.
 - **Authentication:** Secure user registration and login using JWT authentication.
 - **PDF Generation:** Generate and download analysis results as PDF documents.

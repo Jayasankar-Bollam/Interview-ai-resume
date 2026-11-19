@@ -11,11 +11,23 @@ const Login = () => {
     const [ email, setEmail ] = useState("")
     const [ password, setPassword ] = useState("")
 
+<<<<<<< HEAD
     const handleSubmit = async (e) => {
         e.preventDefault()
         await handleLogin({email,password})
         navigate('/')
     }
+=======
+   const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const success = await handleLogin({ email, password });
+
+    if (success) {
+        navigate("/");
+    }
+};
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
 
     if(loading){
         return (<main><h1>Loading.......</h1></main>)

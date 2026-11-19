@@ -1,7 +1,14 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react'
 import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate, useParams } from 'react-router'
+=======
+import React, { useState } from 'react'
+import '../style/interview.scss'
+import { useInterview } from '../hooks/useInterview.js'
+import { useParams } from 'react-router'
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
 
 
 
@@ -46,7 +53,11 @@ const RoadMapDay = ({ day }) => (
             <h3 className='roadmap-day__focus'>{day.focus}</h3>
         </div>
         <ul className='roadmap-day__tasks'>
+<<<<<<< HEAD
             {day.tasks.map((task, i) => (
+=======
+            {(day.tasks ?? []).map((task, i) => (
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
                 <li key={i}>
                     <span className='roadmap-day__bullet' />
                     {task}
@@ -59,6 +70,7 @@ const RoadMapDay = ({ day }) => (
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
     const [ activeNav, setActiveNav ] = useState('technical')
+<<<<<<< HEAD
     const { report, getReportById, loading, getResumePdf } = useInterview()
     const { interviewId } = useParams()
 
@@ -70,6 +82,14 @@ const Interview = () => {
 
 
 
+=======
+
+    // useInterview already fetches the report when :interviewId is in the URL,
+    // so no extra useEffect / getReportById call is needed here.
+    const { report, loading, getResumePdf } = useInterview()
+    const { interviewId } = useParams()
+
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     if (loading || !report) {
         return (
             <main className='loading-screen'>
@@ -78,6 +98,14 @@ const Interview = () => {
         )
     }
 
+<<<<<<< HEAD
+=======
+    const technicalQuestions = report.technicalQuestions ?? []
+    const behavioralQuestions = report.behavioralQuestions ?? []
+    const preparationPlan = report.preparationPlan ?? []
+    const skillGaps = report.skillGaps ?? []
+
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     const scoreColor =
         report.matchScore >= 80 ? 'score--high' :
             report.matchScore >= 60 ? 'score--mid' : 'score--low'
@@ -118,10 +146,17 @@ const Interview = () => {
                         <section>
                             <div className='content-header'>
                                 <h2>Technical Questions</h2>
+<<<<<<< HEAD
                                 <span className='content-header__count'>{report.technicalQuestions.length} questions</span>
                             </div>
                             <div className='q-list'>
                                 {report.technicalQuestions.map((q, i) => (
+=======
+                                <span className='content-header__count'>{technicalQuestions.length} questions</span>
+                            </div>
+                            <div className='q-list'>
+                                {technicalQuestions.map((q, i) => (
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
                                     <QuestionCard key={i} item={q} index={i} />
                                 ))}
                             </div>
@@ -132,10 +167,17 @@ const Interview = () => {
                         <section>
                             <div className='content-header'>
                                 <h2>Behavioral Questions</h2>
+<<<<<<< HEAD
                                 <span className='content-header__count'>{report.behavioralQuestions.length} questions</span>
                             </div>
                             <div className='q-list'>
                                 {report.behavioralQuestions.map((q, i) => (
+=======
+                                <span className='content-header__count'>{behavioralQuestions.length} questions</span>
+                            </div>
+                            <div className='q-list'>
+                                {behavioralQuestions.map((q, i) => (
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
                                     <QuestionCard key={i} item={q} index={i} />
                                 ))}
                             </div>
@@ -146,10 +188,17 @@ const Interview = () => {
                         <section>
                             <div className='content-header'>
                                 <h2>Preparation Road Map</h2>
+<<<<<<< HEAD
                                 <span className='content-header__count'>{report.preparationPlan.length}-day plan</span>
                             </div>
                             <div className='roadmap-list'>
                                 {report.preparationPlan.map((day) => (
+=======
+                                <span className='content-header__count'>{preparationPlan.length}-day plan</span>
+                            </div>
+                            <div className='roadmap-list'>
+                                {preparationPlan.map((day) => (
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
                                     <RoadMapDay key={day.day} day={day} />
                                 ))}
                             </div>
@@ -178,7 +227,11 @@ const Interview = () => {
                     <div className='skill-gaps'>
                         <p className='skill-gaps__label'>Skill Gaps</p>
                         <div className='skill-gaps__list'>
+<<<<<<< HEAD
                             {report.skillGaps.map((gap, i) => (
+=======
+                            {skillGaps.map((gap, i) => (
+>>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
                                 <span key={i} className={`skill-tag skill-tag--${gap.severity}`}>
                                     {gap.skill}
                                 </span>
