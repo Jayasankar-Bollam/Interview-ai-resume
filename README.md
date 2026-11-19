@@ -1,413 +1,188 @@
-# Interview AI 🤖
+# Interview AI – Resume Analyzer
 
-Interview AI is a full-stack web application that helps candidates prepare for job interviews using AI.
+An AI-powered resume analysis and interview preparation application that helps job seekers understand how well their resume matches a job description and prepare for interviews.
 
-The application takes a **job description, resume, and candidate details** and uses Google Gemini AI to generate a personalized interview preparation report.
+## About the Project
 
-## 🚀 Features
+Finding a job is not just about having a good resume. Your resume should also match the requirements of the position you're applying for.
 
-* User Registration and Login
-* JWT-based Authentication
-* Upload Resume PDF
-* Job Description Input
-* AI-powered Resume Analysis
-* Job Match Score
-* Technical Interview Questions
-* Behavioral Interview Questions
-* Skill Gap Analysis
-* Personalized Preparation Roadmap
-* AI-generated Resume
-* Download Resume as PDF
-* View Previous Interview Reports
+I built **Interview AI** to make this process easier. Users can upload their resume, provide a job description, and add a short description about themselves. The application uses AI to analyze the information, calculate a compatibility score, identify missing skills, and generate personalized interview questions.
 
-## 🛠️ Technologies Used
+The main idea behind this project was to build something practical that job seekers can actually use during their job preparation.
 
-### Frontend
+## Live Demo
 
-* React.js
-* Vite
-* React Router
-* Axios
-* SCSS
+- **Frontend:** https://interview-ai-resume.vercel.app
+- **Backend:** https://interview-ai-resume-kf5m.onrender.com
 
-### Backend
+## Features
 
-* Node.js
-* Express.js
-* JWT
-* bcryptjs
-* Multer
-* pdf-parse
-* Puppeteer
+- **Resume Upload:** Upload your resume and use it for AI-powered analysis.
+- **Job Description Analysis:** Compare your resume against a specific job description.
+- **Match Score:** Get an estimated compatibility score based on your resume and the job requirements.
+- **Skill Gap Analysis:** Identify skills and qualifications that are missing or need improvement.
+- **Personalized Interview Questions:** Generate interview questions based on your resume and the target job.
+- **AI-Powered Feedback:** Get suggestions to improve your resume and interview preparation.
+- **Authentication:** Secure user registration and login using JWT authentication.
+- **PDF Generation:** Generate and download analysis results as PDF documents.
 
-### Database
+## Tech Stack
 
-* MongoDB
-* Mongoose
+**Frontend**
+- React.js
+- JavaScript
+- CSS
 
-### AI
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
 
-* Google Gemini API
-* Zod
-* zod-to-json-schema
+**AI Integration**
+- Google Gemini API
 
-## 📂 Project Structure
+**Other Tools**
+- JWT Authentication
+- Puppeteer (PDF generation)
+- REST APIs
+- Git and GitHub
+
+## How It Works
+
+The application follows a simple workflow:
+
+1. The user registers or logs into the application.
+2. The user uploads their resume.
+3. The user enters the job description they want to apply for.
+4. The user provides a short self-description.
+5. The backend processes the submitted information.
+6. The Gemini API analyzes the resume against the job requirements.
+7. The application displays the match score, skill gaps, and personalized interview questions.
+8. The user can review the results and generate a PDF report.
+
+## Project Structure
 
 ```text
-interview-ai/
+Interview-AI/
 │
-├── Backend/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── assets/
+│   │   └── ...
+│   └── package.json
+│
+├── backend/
+│   ├── routes/
+│   ├── models/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── config/
 │   ├── server.js
-│   ├── package.json
-│   │
-│   └── src/
-│       ├── config/
-│       ├── controllers/
-│       ├── middlewares/
-│       ├── models/
-│       ├── routes/
-│       └── services/
-│
-├── Frontend/
-│   ├── package.json
-│   │
-│   └── src/
-│       ├── features/
-│       ├── App.jsx
-│       └── app.routes.jsx
+│   └── package.json
 │
 └── README.md
 ```
 
-## ⚙️ How to Run the Project
+*Note: Adjust the folder names above if your actual repository structure differs.*
+
+## Getting Started
+
+Follow these steps to run the project locally.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/interview-ai.git
+git clone https://github.com/Jayasankar-Bollam/interview-AI.git
 ```
 
-```bash
-cd interview-ai
-```
+### 2. Install Dependencies
 
-### 2. Backend Setup
-
-Go to the backend folder:
+For the frontend:
 
 ```bash
-cd Backend
-```
-
-Install dependencies:
-
-```bash
+cd frontend
 npm install
 ```
 
-Create a `.env` file inside the `Backend` folder:
+For the backend:
 
-```env
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-GOOGLE_GENAI_API_KEY=your_gemini_api_key
+```bash
+cd backend
+npm install
 ```
 
-Start the backend:
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the backend directory.
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Add any other environment variables required by your application.
+
+### 4. Start the Backend
 
 ```bash
 npm run dev
 ```
 
-Backend will run on:
-
-```text
-http://localhost:3000
-```
-
-### 3. Frontend Setup
+### 5. Start the Frontend
 
 Open another terminal:
 
 ```bash
-cd Frontend
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the frontend:
-
-```bash
+cd frontend
 npm run dev
 ```
 
-Frontend will normally run on:
+The application should now be available at your local development URL.
 
-```text
-http://localhost:5173
-```
+## What I Learned
 
-## 🔑 Getting Gemini API Key
+Building this project helped me understand how different parts of a full-stack application work together.
 
-This project uses Google Gemini API for generating the interview report.
+Some of the important things I worked on:
 
-Create an API key from Google AI Studio:
+- Connecting React frontend components with Express backend APIs.
+- Integrating the Gemini API into a real-world application.
+- Working with MongoDB to manage user-related data.
+- Implementing JWT-based authentication.
+- Handling resume uploads and processing user inputs.
+- Generating PDF reports using Puppeteer.
+- Managing frontend and backend deployment.
+- Debugging authentication and CORS issues in production.
 
-https://aistudio.google.com/app/apikey
+## Challenges
 
-Add the key to:
+One of the challenging parts was connecting the AI functionality with the backend and making sure the generated results were useful and relevant to the provided job description.
 
-```env
-GOOGLE_GENAI_API_KEY=your_api_key
-```
+I also faced some deployment-related issues, particularly with authentication tokens and CORS configuration between the frontend and backend. Working through these issues helped me understand the difference between local development and production environments.
 
-Don't upload your `.env` file or API key to GitHub.
+## Future Improvements
 
-## 🔄 How the Project Works
+There are several things I would like to improve in the future:
 
-The basic flow of the application is:
+- Add support for multiple resume formats.
+- Improve resume scoring with more detailed evaluation criteria.
+- Add resume improvement suggestions.
+- Maintain interview history for each user.
+- Introduce mock interview sessions with AI.
+- Add more detailed skill-based recommendations.
 
-```text
-User
- ↓
-Register / Login
- ↓
-Enter Job Description
- ↓
-Upload Resume
- ↓
-Enter Self Description
- ↓
-Backend receives the data
- ↓
-Resume text is extracted
- ↓
-Data is sent to Gemini AI
- ↓
-AI generates interview report
- ↓
-Report is stored in MongoDB
- ↓
-Report is displayed in the frontend
-```
+## Author
 
-## 🤖 AI Interview Report
+**Jayasankar Bollam**
 
-After submitting the details, Gemini analyzes the candidate profile and job description.
-
-The application generates:
-
-### Match Score
-
-Shows how closely the candidate's profile matches the given job description.
-
-### Technical Questions
-
-Generates technical questions based on the candidate's skills and the job requirements.
-
-### Behavioral Questions
-
-Generates questions related to communication, teamwork, projects, challenges, and previous experiences.
-
-### Skill Gaps
-
-Identifies technologies or skills that the candidate may need to improve for the target role.
-
-### Preparation Roadmap
-
-Creates a personalized preparation plan based on the identified skill gaps.
-
-## 📄 Resume Processing
-
-The application allows the user to upload a PDF resume.
-
-The flow is:
-
-```text
-Resume PDF
- ↓
-Multer
- ↓
-PDF Text Extraction
- ↓
-Resume Text
- ↓
-Gemini AI
-```
-
-The extracted resume content is then used along with the job description for generating the interview report.
-
-## 📑 AI Resume Generation
-
-The project also includes an AI resume generation feature.
-
-The flow is:
-
-```text
-Candidate Information
- ↓
-Gemini AI
- ↓
-HTML Resume
- ↓
-Puppeteer
- ↓
-PDF
- ↓
-Download
-```
-
-This allows the user to generate a customized resume based on the target job.
-
-## 🔐 Authentication
-
-I used JWT-based authentication in this project.
-
-During registration:
- 
-```text
-User Password
- ↓
-bcrypt
- ↓
-Hashed Password
- ↓
-MongoDB
-```
-
-During login:
-
-```text
-Email + Password
- ↓
-Verify User
- ↓
-Generate JWT
- ↓
-Authentication Cookie
-```
-
-Protected routes use authentication middleware to verify the user before allowing access.
-
-## 🔌 Main API Routes
-
-### Authentication
-
-```text
-POST /api/auth/register
-POST /api/auth/login
-GET  /api/auth/logout
-GET  /api/auth/get-me
-```
-
-### Interview
-
-```text
-POST /api/interview/
-GET  /api/interview/
-GET  /api/interview/report/:interviewId
-POST /api/interview/resume/pdf/:interviewReportId
-```
-
-## 🧠 AI Response Structure
-
-I used Zod to define the expected structure of the AI response.
-
-The response contains information such as:
-
-```text
-Match Score
-Technical Questions
-Behavioral Questions
-Skill Gaps
-Preparation Plan
-Job Title
-```
-
-This helps keep the AI response structured and easier to use in the frontend.
-
-## 🗃️ Database
-
-I used MongoDB with Mongoose.
-
-The main collections/models are:
-
-* User
-* Interview Report
-* Blacklist
-
-Interview reports are connected to the logged-in user so that each user can access their own reports.
-
-## 🔒 Environment Variables
-
-The following values should be kept private:
-
-```env
-MONGO_URI=
-JWT_SECRET=
-GOOGLE_GENAI_API_KEY=
-```
-
-Make sure `.env` is included in `.gitignore`.
-
-## 🐛 Error Handling
-
-The application handles common issues such as:
-
-* Invalid login
-* Unauthorized requests
-* Invalid resume files
-* Large resume files
-* MongoDB connection errors
-* Gemini API errors
-* Failed interview report generation
-
-Gemini API availability can sometimes cause temporary `503` errors. In that case, the request can be retried or another available Gemini model can be used.
-
-## 📚 What I Learned From This Project
-
-While building this project, I got practical experience with:
-
-* React frontend development
-* Node.js and Express
-* REST APIs
-* MongoDB and Mongoose
-* JWT authentication
-* Password hashing
-* File uploads
-* PDF text extraction
-* Gemini API integration
-* Prompt engineering
-* Zod validation
-* Puppeteer
-* PDF generation
-* Frontend and backend integration
-* Error handling
-
-## 🔮 Future Improvements
-
-Some features I would like to add in the future:
-
-* DOCX resume support
-* AI mock interview
-* Voice-based interview
-* AI answer evaluation
-* Coding interview practice
-* Interview performance tracking
-* More detailed analytics
-* Better AI response streaming
-* Deployment and CI/CD
-
-## 👨‍💻 About Me
-
-I built this project to learn and implement a real-world full-stack application with AI integration.
-
-It helped me understand how to connect a React frontend with a Node.js backend, MongoDB, file processing, authentication, and a generative AI API in one application.
+- GitHub: https://github.com/Jayasankar-Bollam
+- Portfolio: https://jayasankar.me/
 
 ---
 
-**Built by Jayasankar Bollam**
+*Built as a hands-on full-stack project to explore how AI can make resume analysis and interview preparation more useful for job seekers.*
