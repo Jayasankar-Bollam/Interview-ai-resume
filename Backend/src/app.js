@@ -6,7 +6,7 @@ const app = express();
 
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://interview-ai-flax-psi.vercel.app",
+    "https://interview-ai-resume.vercel.app",
 ];
 
 app.use(
