@@ -22,10 +22,6 @@ $severity-low: #3fb950;
 .interview-page {
     width: 100%;
     min-height: 100vh;
-<<<<<<< HEAD
-=======
-    min-height: 100dvh;
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     background-color: $bg-page;
     color: $text-primary;
     font-family: $font-stack;
@@ -63,12 +59,9 @@ $severity-low: #3fb950;
     justify-content: space-between;
     gap: 0.25rem;
 
-<<<<<<< HEAD
 
 
 
-=======
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     &__label {
         font-size: 0.7rem;
         font-weight: 600;
@@ -120,10 +113,6 @@ $severity-low: #3fb950;
 // ── Center Content ────────────────────────────────────────────────────────────
 .interview-content {
     flex: 1;
-<<<<<<< HEAD
-=======
-    min-width: 0; // lets the column shrink instead of squeezing text into single letters
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     padding: 1.75rem 2rem;
     overflow-y: auto;
     min-height: initial;
@@ -131,7 +120,6 @@ $severity-low: #3fb950;
     padding-bottom: 5rem;
     align-items: flex-start;
 
-<<<<<<< HEAD
 
 
 
@@ -139,8 +127,6 @@ $severity-low: #3fb950;
 
 
 
-=======
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     section {
         min-height: 100%;
     }
@@ -168,10 +154,6 @@ $severity-low: #3fb950;
         padding: 0.15rem 0.6rem;
         border-radius: 2rem;
         border: 1px solid $border-color;
-<<<<<<< HEAD
-=======
-        white-space: nowrap;
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     }
 }
 
@@ -216,19 +198,11 @@ $severity-low: #3fb950;
 
     &__question {
         flex: 1;
-<<<<<<< HEAD
-=======
-        min-width: 0;
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
         margin: 0;
         font-size: 0.9rem;
         font-weight: 500;
         color: $text-primary;
         line-height: 1.5;
-<<<<<<< HEAD
-=======
-        overflow-wrap: anywhere;
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     }
 
     &__chevron {
@@ -342,10 +316,6 @@ $severity-low: #3fb950;
         border: 1px solid rgba($accent, 0.25);
         padding: 0.1rem 0.5rem;
         border-radius: 2rem;
-<<<<<<< HEAD
-=======
-        white-space: nowrap;
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
     }
 
     &__focus {
@@ -418,10 +388,6 @@ $severity-low: #3fb950;
     &__ring {
         width: 90px;
         height: 90px;
-<<<<<<< HEAD
-=======
-        flex-shrink: 0;
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
         border-radius: 50%;
         display: flex;
         flex-direction: column;
@@ -510,87 +476,4 @@ $severity-low: #3fb950;
         background-color: rgba($severity-low, 0.1);
         border-color: rgba($severity-low, 0.25);
     }
-<<<<<<< HEAD
-=======
-}
-
-
-// ══════════════════════════════════════════════════════════════════════════════
-// Mobile (phones and small tablets)
-// ══════════════════════════════════════════════════════════════════════════════
-@media (max-width: 900px) {
-    .interview-page {
-        padding: 0.75rem;
-    }
-
-    // stack: tabs, then score/skill gaps, then questions
-    .interview-layout {
-        flex-direction: column;
-    }
-
-    .interview-divider {
-        display: none;
-    }
-
-    .interview-nav {
-        width: 100%;
-        order: 1;
-        padding: 1rem;
-        gap: 0.75rem;
-        justify-content: flex-start;
-        border-bottom: 1px solid $border-color;
-    }
-
-    // sections become swipeable tabs
-    .interview-nav .nav-content {
-        display: flex;
-        gap: 0.5rem;
-        overflow-x: auto;
-    }
-
-    .interview-nav__label {
-        display: none;
-    }
-
-    .interview-nav__item {
-        width: auto;
-        flex: 0 0 auto;
-        white-space: nowrap;
-    }
-
-    .interview-nav > button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        white-space: nowrap;
-    }
-
-    .interview-sidebar {
-        width: 100%;
-        order: 2;
-        padding: 1rem;
-        border-bottom: 1px solid $border-color;
-    }
-
-    .interview-content {
-        order: 3;
-        max-height: none;
-        overflow-y: visible;
-        padding: 1.25rem 1rem 2rem;
-    }
-
-    .content-header {
-        flex-wrap: wrap;
-    }
-
-    .skill-tag {
-        max-width: 100%;
-        white-space: normal;
-    }
-
-    .roadmap-day__header {
-        flex-wrap: wrap;
-    }
->>>>>>> e6670c919facb2cd4ed3093e7f9f106e8ea41cd9
 }
